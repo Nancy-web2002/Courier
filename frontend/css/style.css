@@ -1,0 +1,570 @@
+/* Basic reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f4f7f9;
+    color: #333;
+  }
+  
+  .container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 0;
+  }
+
+  .info-section {
+    margin-top: 25px;
+    padding: 15px 20px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #f9fafc;
+  }
+.info-section h3 {
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.info-section p{
+  margin: 5px 0;
+  line-height: 1.5;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px 20px;
+}
+
+.divider{
+  border: 0;
+  height: 3px;
+  background: linear-gradient(to right,#f06,#4a90e2);
+  border-radius: 2px;
+}
+
+.barcode-section{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 30px 0;
+  text-align: center;
+}
+
+.barcode-section svg{
+  width: 300px;
+  height: 100px;
+}
+
+.barcode-section p{
+  font-size: 1.2rem;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #333;
+  margin-top: 8px;
+}
+
+.barcode-section {
+  padding: 15px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  background-color: #fafafa;
+  width: fit-content;
+  margin: 0 auto;
+}
+  /* === LOGO STYLING === */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* space between image and text */
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+}
+
+.logo-img {
+  height: 40px;      /* adjust height to fit header */
+  width: auto;       /* keeps aspect ratio */
+  object-fit: contain;  /* ensures no distortion */
+}
+
+.logo-text {
+  font-family: 'Poppins', sans-serif; /* optional custom font */
+}
+  
+  /* Header */
+  .site-header {
+    background: #003366;
+    color: white;
+    padding: 15px 0;
+    position: relative;
+    z-index: 2000;
+  }
+  .site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo {
+    font-size: 1.8em;
+  }
+  .main-nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 1em;
+  }
+  .main-nav a:hover {
+    text-decoration: underline;
+  }
+  
+  /* Hero */
+  .hero {
+    position: relative;
+    text-align: center;
+
+  }
+  .hero img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    background: rgba(0,0,0,0.5);
+    padding: 30px;
+    border-radius: 8px;
+  }
+  .hero-text h2 {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+  }
+  .hero-text p {
+    font-size: 1.2em;
+    margin-bottom: 15px;
+  }
+  .btn {
+    display: inline-block;
+    background: #ff8000;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 1em;
+  }
+  .btn:hover {
+    background: #e67300;
+  }
+  
+  /* Sections */
+  .section {
+    padding: 60px 0;
+  }
+  
+  .about .container p {
+    font-size: 1.1em;
+    line-height: 1.6;
+    max-width: 800px;
+    margin: auto;
+  }
+  
+  /* Services Cards */
+  .service-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+  .service-card {
+    background: white;
+    border-radius: 8px;
+    overflow: hidden;
+    width: 300px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    text-align: center;
+  }
+  .service-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+  }
+  .service-card h3 {
+    margin: 15px 0 10px 0;
+    font-size: 1.4em;
+  }
+  .service-card p {
+    padding: 0 15px 20px 15px;
+    font-size: 1em;
+    color: #555;
+  }
+   
+  body {
+    font-family: Arial, sans-serif;
+    background: #f9fafb;
+    margin: 0;
+    padding: 0;
+    color: #222;
+  }
+  
+  h1, h2 {
+    text-align: center;
+    color: #333;
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  .tracking-section {
+    text-align: center;
+    margin-top: 80px;
+  }
+  
+  .tracking-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px auto;
+    gap: 10px;
+  }
+  
+  .tracking-bar input {
+    width: 300px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .tracking-bar button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .tracking-bar button:hover {
+    background-color: #0056b3;
+  }
+  
+  #trackResults {
+    width: 90%;
+    max-width: 800px;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  #shipmentInfo p, #shipperInfo p, #receiverInfo p {
+    margin: 5px 0;
+  }
+  
+  /* Shipment History Section */
+.history-section {
+  margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-box {
+  background: #f7f7f7;
+  border-left: 5px solid #007bff;
+  border-radius: 8px;
+  padding: 12px 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.history-box:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.history-box p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+/* === STATUS COLORS === */
+.history-box.delivered {
+  border-left-color: #28a745; /* Green */
+  background-color: #e9f7ef;
+}
+
+.history-box.in-transit {
+  border-left-color: #007bff; /* Blue */
+  background-color: #e7f1fb;
+}
+
+.history-box.pending {
+  border-left-color: #ffc107; /* Yellow */
+  background-color: #fff9e6;
+}
+
+.history-box.delayed {
+  border-left-color: #dc3545; /* Red */
+  background-color: #fdecea;
+}
+
+.history-box.other {
+  border-left-color: #6c757d; /* Gray */
+  background-color: #f1f1f1;
+}
+
+  
+  /* === LANGUAGE DROPDOWN === */
+  .language-dropdown {
+    position: absolute;
+    top: 80px;
+    right: 40px;
+    display: inline-block;
+    z-index: 1000;
+  }
+  
+  .language-dropdown button {
+    background: white;
+    border: 1px solid #ccc;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s ease;
+    
+  }
+  .language-dropdown button:hover{
+    background: #f2f2f2;
+  }
+  .language-dropdown img {
+    width: 20px;
+    height: 14px;
+    border-radius: 2px;
+  }
+  
+  .dropdown-content {
+    display: none;
+    position: absolute;
+    background: white;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    min-width: 140px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    margin-top: 5px;
+  }
+  
+  .dropdown-content div {
+    padding: 8px 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+  }
+  
+  .dropdown-content div:hover {
+    background: #f2f2f2;
+  }
+  
+  .language-dropdown.show .dropdown-content {
+    display: block;
+  }
+  
+  
+  /* Contact Section */
+  .contact-section .contact-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    justify-content: space-between;
+  }
+  .contact-info, .contact-form-wrapper {
+    flex: 1;
+    min-width: 300px;
+  }
+  .contact-info p {
+    font-size: 1em;
+    margin-bottom: 10px;
+  }
+  #contact-response {
+    margin-top: 15px;
+    font-weight: bold;
+    color: green;
+  }
+  
+  /* Footer */
+  .site-footer {
+    background: #002244;
+    color: white;
+    padding: 20px 0;
+    text-align: center;
+    font-size: 0.9em;
+    margin-top: 40px;
+  }
+
+  /* ---------- HEADER & NAV ---------- */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #0a2540;
+  padding: 15px 25px;
+  color: white;
+  position: relative;
+  z-index: 2000;
+}
+
+.logo {
+  font-size: 1.3em;
+  font-weight: bold;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.nav-links li a:hover {
+  color: #f2a900;
+}
+
+.history-card {
+  background: #f9f9f9;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 15px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.history-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.history-card p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #333;
+}
+
+#shipmentHistory h3 {
+  margin-top: 20px;
+  color: #222;
+  font-weight: bold;
+}
+
+
+/* ---------- MOBILE MENU ---------- */
+.menu-toggle {
+  position: relative;
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+  z-index: 1100;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle{
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 10px;
+    background-color: #0a2540;
+    width: 200px;
+    text-align: right;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px 0 0 5px;
+  }
+
+  .nav-links.active {
+    display: flex;
+    z-index: 3000;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+}
+
+.about-hero, .services-hero {
+  text-align: center;
+  background: linear-gradient(to right, #0a2540, #193e63);
+  color: white;
+  padding: 60px 20px;
+}
+
+.about-content, .services-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 40px 20px;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.about-text {
+  flex: 1 1 45%;
+}
+
+.about-img {
+  flex: 1 1 45%;
+}
+
+.service-card {
+  width: 250px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  padding: 15px;
+  text-align: center;
+}
+
+.service-card img {
+  width: 100%;
+  border-radius: 5px;
+  height: 150px;
+  object-fit: cover;
+}
+
+.service-card h2 {
+  margin: 10px 0;
+  color: #0a2540;
+}
+
+footer {
+  background: #0a2540;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  margin-top: 40px;
+}

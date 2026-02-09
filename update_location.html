@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Update Shipment Location - Admin</title>
+    <nav style="margin: 10px;">
+        <a href="create_shipment.html">create_shipment</a>
+        <a href="update_location.html">update_location</a>
+       </nav>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef1f4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0;
+            padding: 20px;
+        }
+        h2 {
+            color: #222;
+        }
+        form {
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            width: 320px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #1e7e34;
+        }
+        #response {
+            margin-top: 15px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2>Update Shipment Location</h2>
+
+    <form id="updateForm">
+        <input type="text" id="tracking_code" placeholder="Tracking Code" required>
+        <input type="text" id="current_location" placeholder="New Location" required>
+        <select id="status" required>
+            <option value="In Transit">In Transit</option>
+            <option value="Out for Delivery">Out for Delivery</option>
+            <option value="Delivered">Delivered</option>
+        </select>
+        <button type="submit">Update Location</button>
+    </form>
+
+    <div id="response"></div>
+
+    <script>
+        document.getElementById('updateForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const data = {
+                tracking_code: document.getElementById('tracking_code').value,
+                current_location: document.getElementById('current_location').value,
+                status: document.getElementById('status').value
+            };
+
+            const response = await fetch('http://127.0.0.1:5000/update_location', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            const result = await response.json();
+            document.getElementById('response').innerText = result.message;
+        });
+    </script>
+</body>
+</html>

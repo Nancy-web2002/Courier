@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Update Shipment</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: burlywood; }
+    form { background: #fff; padding: 20px; border-radius: 8px; max-width: 500px; margin: auto; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+    input, textarea, button { width: 100%; padding: 10px; margin: 8px 0; border: 1px solid #ccc; border-radius: 5px; }
+    button { background: #28a745; color: #fff; border: none; cursor: pointer; }
+    button:hover { background: #218838; }
+    .result { margin-top: 20px; text-align: center; }
+  </style>
+   <li><a href="index.html">Home</a></li>
+   <a href="create_shipment.html" style="margin: 10px; display: inline-block;">Create Shipment</a>
+</head>
+<body>
+  <h2>Update Shipment (Add History)</h2>
+  <form id="updateForm">
+    <label>Tracking Code</label>
+    <input type="text" id="tracking_code" required>
+
+    <label>Date</label>
+    <input type="text" id="date" placeholder="e.g. 2025-10-09">
+
+    <label>Time</label>
+    <input type="text" id="time" placeholder="e.g. 15:30">
+
+    <label>Location</label>
+    <input type="text" id="location" placeholder="Enter new location" required>
+
+    <label>Status</label>
+    <input type="text" id="status" placeholder="e.g. In Transit">
+
+    <label>Updated By</label>
+    <input type="text" id="updated_by">
+
+    <label>Remarks</label>
+    <textarea id="remarks"></textarea>
+
+    <button type="submit">Update Shipment</button>
+  </form>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    const API = "https://stockbridge-0c44.onrender.com";
+const form = document.getElementById("updateForm");
+const resultDiv = document.getElementById("result"); // ✅ define this
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const trackingCode = document.getElementById("tracking_code").value.trim();
+  const data = {
+    date: document.getElementById("date").value.trim(),
+    time: document.getElementById("time").value.trim(),
+    location: document.getElementById("location").value.trim(),
+    status: document.getElementById("status").value.trim(),
+    updated_by: document.getElementById("updated_by").value.trim(),
+    remarks: document.getElementById("remarks").value.trim(),
+  };
+
+  try {
+    const res = await fetch(`${API}/update_shipment/${trackingCode}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+
+    const result = await res.json();
+
+    if (res.ok) {
+      resultDiv.innerHTML =` <p style="color:green;">${result.message}</p>`;
+    } else {
+      resultDiv.innerHTML = `<p style="color:red;">${result.message}</p>`;
+    }
+  } catch (err) {
+    console.error("Update error:", err);
+    resultDiv.innerHTML = `<p style="color:red;">Error updating shipment. Please check your connection or try again.</p>`;
+  }
+});
+      </script>
+</body>
+</html>

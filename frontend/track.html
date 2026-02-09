@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Shipment</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="logo.jpg" alt="Stockbridge express logo" class="logo-img">
+      <span class="logo-text">Stockbridge Express</span>
+    </div>
+    <nav id="navbar">
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="menu-toggle" id="menu-toggle">☰</div>
+  </header>
+
+  <!-- 🔍 TRACKING BAR -->
+  <section class="tracking-section">
+    <h1 data-translate="title">Track Shipment</h1>
+    <div class="tracking-bar">
+      <input type="text" id="trackingInput" placeholder="Enter tracking code" />
+      <button id="trackBtn" data-translate="search">Search</button>
+    </div>
+  </section>
+  
+  <!-- 🚚 RESULT AREA -->
+  <div id="trackResult" style="display:none; margin-top:20px;">
+    <h2>Tracking Details</h2>
+    
+    
+    <div class="barcode-section">
+      <svg id="barcode"></svg>
+      <p id="barcodeText"></p>
+    </div>
+
+    <div class="status-banner">
+      <span id="trackingCodeDisplay"></span>
+      <span class="status-badge" id="status"></span>
+    </div>
+    <p><strong id="trackingDisplay"></strong></p>
+
+    <section class="info-section">
+    <h3>Shipper Information</h3>
+    <p><strong>Name:</strong> <span id="shipperName"></span></p>
+    <p><strong>Address:</strong> <span id="shipperAddress"></span></p>
+    </section>
+    <hr class="divider">
+
+    <section class="info-section">
+    <h3>Receiver Information</h3>
+    <p><strong>Name:</strong> <span id="receiverName"></span></p>
+    <p><strong>Address:</strong> <span id="receiverAddress"></span></p>
+    <p><strong>Phone:</strong> <span id="receiverPhone"></span></p>
+    <p><strong>Email:</strong> <span id="receiverEmail"></span></p>
+    </section>
+    <hr class="divider">
+
+    <section class="info-section">
+    <h3>SHIPMENT STATUS: <span id="shipmentStatus"></span></h3>
+    </section>
+    <hr class="divider">
+
+    <section class="info-section">
+    <h3>Shipment Information</h3>
+    <div class="grid">
+    <p><strong>Origin:</strong> <span id="origin"></span></p>
+    <p><strong>Destination:</strong> <span id="destination"></span></p>
+    <p><strong>Carrier:</strong> <span id="carrier"></span></p>
+    <p><strong>Type of Shipment:</strong> <span id="type"></span></p>
+    <p><strong>Weight:</strong> <span id="weight"></span></p>
+    <p><strong>Carrier Reference No.:</strong> <span id="refNo"></span></p>
+    <p><strong>Product:</strong> <span id="product"></span></p>
+    <p><strong>Quantity:</strong> <span id="quantity"></span></p>
+    <p><strong>Payment Mode:</strong> <span id="payment"></span></p>
+    <p><strong>Total Freight:</strong> <span id="freight"></span></p>
+    <p><strong>Expected Delivery Date:</strong> <span id="delivery"></span></p>
+    <p><strong>Departure Time:</strong> <span id="departure"></span></p>
+    <p><strong>Pick-up Date:</strong> <span id="pickupDate"></span></p>
+    <p><strong>Pick-up Time:</strong> <span id="pickupTime"></span></p>
+    <p><strong>Comments:</strong> <span id="comments"></span></p>
+  </div>
+  </section>
+  <hr class="divider">
+  <!-- 🕓 HISTORY AREA -->
+  <div id="historySection" style="display:none; margin-top:40px;">
+    <h3>Shipment History</h3>
+    <div id="shipmentHistory" class="history-section"></div>
+  </div>
+
+  <!-- 🌐 LANGUAGE DROPDOWN -->
+  <div class="language-dropdown">
+    <button id="langBtn">
+      <img src="https://flagcdn.com/gb.svg" alt="English" id="langFlag">
+      <span id="langLabel">English</span> ▼
+    </button>
+    <div class="dropdown-content" id="langOptions">
+      <div data-lang="en"><img src="https://flagcdn.com/gb.svg"> English</div>
+      <div data-lang="de"><img src="https://flagcdn.com/de.svg"> German</div>
+      <div data-lang="it"><img src="https://flagcdn.com/it.svg"> Italian</div>
+      <div data-lang="es"><img src="https://flagcdn.com/es.svg"> Spanish</div>
+    </div>
+  </div>
+
+  <script src="js/track.js"></script>
+  <script src="js/menu.js"></script>
+</body>
+</html>

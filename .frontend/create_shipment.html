@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Shipment | Admin</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background: burlywood;
+    }
+    form {
+      background: white;
+      padding: 20px;
+      border-radius: 6px;
+      max-width: 600px;
+      margin: auto;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    input, textarea, select, button {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background-color: #007bff;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0056b3;
+    }
+    .result {
+      margin-top: 15px;
+      text-align: center;
+    }
+  </style>
+   <li><a href="index.html">Home</a></li>
+   <a href="update_location.html" style="margin: 10px; display: inline-block;">Update Shipment</a>
+</head>
+<body>
+  <h2>Create New Shipment</h2>
+  <form id="createForm">
+    <label>Shipper Name</label>
+    <input type="text" id="shipper_name" required>
+
+    <label>Shipper Address</label>
+    <input type="text" id="shipper_address" required>
+
+    <label>Receiver Name</label>
+    <input type="text" id="receiver_name" required>
+    <label>Receiver Address</label>
+    <input type="text" id="receiver_address" required>
+
+    <label>Receiver Phone</label>
+    <input type="text" id="receiver_phone">
+
+    <label>Receiver Email</label>
+    <input type="email" id="receiver_email">
+
+    <label>Origin</label>
+    <input type="text" id="origin" required>
+
+    <label>Destination</label>
+    <input type="text" id="destination" required>
+
+    <label>Carrier</label>
+    <input type="text" id="carrier">
+
+    <label>Carrier Reference No.:</label>
+    <input type="text" id="carrier_reference_no" placeholder="Enter Reference no.">
+
+    <label>Type of Shipment</label>
+    <input type="text" id="shipment_type">
+
+    <label>Product</label>
+    <input type="text" id="product">
+
+    <label>Weight</label>
+    <input type="text" id="weight">
+
+    <label>Quantity</label>
+    <input type="number" id="quantity" placeholder="Enter number of packages">
+
+    <label>Payment Mode</label>
+    <input type="text" id="payment_mode">
+
+    <label>Total Freight</label>
+    <input type="text" id="total_freight">
+
+    <label>Expected Delivery</label>
+    <input type="text" id="expected_delivery">
+
+    <label>Departure Time</label>
+    <input type="text" id="departure_time">
+
+    <label>Pickup Date</label>
+    <input type="text" id="pickup_date">
+
+    <label>Pickup Time</label>
+    <input type="text" id="pickup_time">
+
+    <label>Status</label>
+    <input type="text" id="status" value="Pending">
+
+    <label>Comments</label>
+    <textarea id="comments"></textarea>
+
+    <button type="submit">Create Shipment</button>
+  </form>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    const API = "https://stockbridge-0c44.onrender.com";
+
+    document.getElementById("createForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const data = {
+        shipper_name: document.getElementById("shipper_name").value,
+        shipper_address: document.getElementById("shipper_address").value,
+        receiver_name: document.getElementById("receiver_name").value,
+        receiver_address: document.getElementById("receiver_address").value,
+        receiver_phone: document.getElementById("receiver_phone").value,
+        receiver_email: 
+        document.getElementById("receiver_email").value,
+        origin: document.getElementById("origin").value,
+        destination: document.getElementById("destination").value,
+        carrier: document.getElementById("carrier").value,
+        carrier_reference_no: document.getElementById("carrier_reference_no").value,
+        quantity: document.getElementById("quantity").value,
+        shipment_type: document.getElementById("shipment_type").value,
+        product: document.getElementById("product").value,
+        weight: document.getElementById("weight").value,
+        payment_mode: document.getElementById("payment_mode").value,
+        total_freight: document.getElementById("total_freight").value,
+        expected_delivery: document.getElementById("expected_delivery").value,
+        departure_time: document.getElementById("departure_time").value,
+        pickup_date: document.getElementById("pickup_date").value,
+        pickup_time: document.getElementById("pickup_time").value,
+        status: document.getElementById("status").value,
+        comments: document.getElementById("comments").value
+      };
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.innerHTML = "Creating shipment...";
+
+      try {
+        const res = await fetch(`${API}/create_shipment`, 
+         {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const result = await res.json();
+        if (res.ok) {
+          resultDiv.innerHTML = `<p><strong>Shipment Created!</strong><br>Tracking Code: <b>${result.tracking_code}</b></p>`;
+        } else {
+          resultDiv.innerHTML = `<p style="color:red;">${result.message}</p>`;
+        }
+      } catch (err) {
+        console.error(err);
+        resultDiv.innerHTML = "<p style='color:red;'>Error creating shipment.</p>";
+      }
+    });
+  </script>
+</body>
+</html>
+
